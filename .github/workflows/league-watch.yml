@@ -1,0 +1,32 @@
+# The league's watcher: when a league run fails, Claude reads its log, finds the cause in the game's runner
+# (jamesmhoag/rollingparadise: tools/league/) and opens an issue here saying what failed, why, and the fix.
+# Needs the Claude GitHub App on this repo and the secret CLAUDE_CODE_OAUTH_TOKEN (from `claude setup-token`).
+name: League watch
+on:
+  workflow_run:
+    workflows: ["League (Grid Iron)"]
+    types: [completed]
+jobs:
+  look:
+    if: github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+      id-token: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: jamesmhoag/rollingparadise
+          path: game
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            The league run ${{ github.event.workflow_run.html_url }} failed. Read its log with the GitHub tools. The
+            runner's code is in ./game (tools/league/gridiron.mjs, tools/league/window.mjs; the plan is
+            game/docs/LEAGUE-SERVER.md). Open an issue in ${{ github.repository }} saying what failed, the cause, and
+            the smallest fix (as a diff against the game repo), or what the owner needs to do if the cause is outside
+            the code.
+          claude_args: "--max-turns 30"

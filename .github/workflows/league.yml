@@ -1,0 +1,62 @@
+# The league server for Grid Iron (docs/LEAGUE-SERVER.md in jamesmhoag/rollingparadise): plays seasons of the shared
+# league with the game's own engine (checked out from the game's public repo) and publishes them here, on GitHub Pages.
+#
+# Run it from the Actions tab (Run workflow) while the league is being validated; a schedule comes once it is.
+# The repo keeps one commit, the league as it stands, so seasons that leave the window don't stay in its history.
+name: League (Grid Iron)
+on:
+  workflow_dispatch:
+    inputs:
+      seasons:
+        description: Seasons to play
+        default: "1"
+      live:
+        description: The season new players start in (blank to leave it); seasons before it lose their broadcasts
+        default: ""
+      weeks:
+        description: Weeks a season (blank for the calendar's)
+        default: ""
+      game_ref:
+        description: The game's branch or commit to play with
+        default: main
+concurrency: league
+jobs:
+  play:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: league
+      - uses: actions/checkout@v4
+        with:
+          repository: jamesmhoag/rollingparadise
+          ref: ${{ inputs.game_ref }}
+          path: game
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Play
+        run: node game/tools/league/gridiron.mjs league "${{ inputs.seasons }}" ${{ inputs.weeks }}
+      - name: The window
+        run: node game/tools/league/window.mjs league ${{ inputs.live }}
+      - name: Publish the league
+        working-directory: league
+        run: |
+          GAME=$(git -C ../game rev-parse --short HEAD)
+          MSG="Grid Iron league: $(node -e "const l=require('./league.json');console.log('seasons played',l.seasons.map(s=>s.n).join(','),'| live',l.live??'-')") (game $GAME)"
+          git config user.name "league-runner"
+          git config user.email "league-runner@users.noreply.github.com"
+          git checkout --orphan next
+          git add -A
+          git commit -q -m "$MSG"
+          git push -f origin next:main
+      - name: Keep the run's league if it could not be published
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: league-${{ github.run_id }}
+          path: league
+          retention-days: 14

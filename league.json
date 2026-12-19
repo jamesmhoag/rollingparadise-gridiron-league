@@ -1,0 +1,42 @@
+{
+ "sport": "gridiron",
+ "next": 5,
+ "seasons": [
+  {
+   "n": 0,
+   "weeks": 14,
+   "days": 70,
+   "games": 168,
+   "broadcasts": false
+  },
+  {
+   "n": 1,
+   "weeks": 14,
+   "days": 70,
+   "games": 168,
+   "broadcasts": false
+  },
+  {
+   "n": 2,
+   "weeks": 14,
+   "days": 70,
+   "games": 168,
+   "broadcasts": false
+  },
+  {
+   "n": 3,
+   "weeks": 14,
+   "days": 70,
+   "games": 168,
+   "broadcasts": true
+  },
+  {
+   "n": 4,
+   "weeks": 14,
+   "days": 70,
+   "games": 168,
+   "broadcasts": true
+  }
+ ],
+ "live": 3
+}
