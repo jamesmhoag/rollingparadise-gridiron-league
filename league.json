@@ -1,0 +1,12 @@
+{
+ "sport": "gridiron",
+ "next": 1,
+ "seasons": [
+  {
+   "n": 0,
+   "weeks": 14,
+   "days": 70,
+   "games": 168
+  }
+ ]
+}
