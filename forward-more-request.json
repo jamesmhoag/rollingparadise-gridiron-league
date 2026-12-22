@@ -1,0 +1,1 @@
+{ "game_ref": "0a20c0367f648e558fd7fd6a45537a924ebdf41c", "runs": [{ "name": "epa-wpa", "market": 1 }, { "name": "control", "market": 0 }], "asked": "2026-12-22 seasons 10-14 of both (the second jobs failed on a branch-name clash)" }

@@ -1,0 +1,55 @@
+# The league played forward, carried on (forward.yml): each named branch forward/<name> played on from where it
+# stands, five seasons a job, the runs side by side. Started by a push of forward-more-request.json:
+# {"game_ref": "<full commit>", "runs": [{"name": "epa-wpa", "market": 1}, {"name": "control", "market": 0}]}
+name: League played forward, carried on (Grid Iron)
+on:
+  push:
+    branches: [main]
+    paths: [forward-more-request.json]
+concurrency: forward-more-${{ github.sha }}
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    outputs:
+      runs: ${{ steps.req.outputs.runs }}
+      ref: ${{ steps.req.outputs.ref }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: req
+        run: |
+          echo "runs=$(node -p "JSON.stringify(require('./forward-more-request.json').runs)")" >> "$GITHUB_OUTPUT"
+          echo "ref=$(node -p "require('./forward-more-request.json').game_ref")" >> "$GITHUB_OUTPUT"
+  more:
+    needs: setup
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        run: ${{ fromJSON(needs.setup.outputs.runs) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: forward/${{ matrix.run.name }}
+          path: data
+      - uses: actions/checkout@v4
+        with:
+          repository: jamesmhoag/rollingparadise
+          ref: ${{ needs.setup.outputs.ref }}
+          path: game
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Five more
+        env:
+          GRID_MARKET: ${{ matrix.run.market }}
+        run: |
+          cd data && git config user.name "league-runner" && git config user.email "league-runner@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            node ../game/tools/league/gridiron.mjs . 1
+            rm -rf seasons/*/games
+            git add -A && git commit -q -m "forward: through season $(( $(node -p "require('./league.json').next") - 1 )) (game $(git -C ../game rev-parse --short HEAD))"
+            git push -q origin HEAD:forward/${{ matrix.run.name }}
+          done
