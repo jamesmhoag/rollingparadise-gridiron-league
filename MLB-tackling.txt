@@ -1,0 +1,7 @@
+MLB (tackling +15% against −15%, 48 games each)
+   run stops a game                  2.646 vs    1.875   +0.771 ± 0.250  *
+   completion % allowed              0.804 vs    0.845   -0.041 ± 0.041
+   yards a target allowed            7.000 vs    8.230   -1.230 ± 1.314
+   pressures a game                  0.250 vs    0.396   -0.146 ± 0.100
+   their yards a carry               4.970 vs    5.200   -0.230 ± 0.388
+   margin a game                    -4.167 vs   -2.417   -1.750 ± 3.129

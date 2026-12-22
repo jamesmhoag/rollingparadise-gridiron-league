@@ -1,0 +1,7 @@
+MLB (chasing +15% against −15%, 48 games each)
+   run stops a game                  2.438 vs    2.500   -0.063 ± 0.334
+   completion % allowed              0.856 vs    0.787   +0.069 ± 0.043
+   yards a target allowed            7.971 vs    7.827   +0.145 ± 1.480
+   pressures a game                  0.271 vs    0.250   +0.021 ± 0.084
+   their yards a carry               4.736 vs    4.438   +0.298 ± 0.364
+   margin a game                    -0.354 vs    0.458   -0.813 ± 3.447
