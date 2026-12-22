@@ -1,0 +1,18 @@
+{ "name": "skills1", "game_ref": "61308e5c69e6aaa28fc8f4c8c4382387d7bf57c1", "games": 48,
+  "asked": "2026-12-22 the per-skill map (step 4): each position's skills ±15%, its own job stats, the current game (the pass rush's table)",
+  "map": {
+    "QB": ["passing", "reading", "carrying"],
+    "RB": ["carrying", "catching", "blocking", "reading"],
+    "WR": ["running", "catching", "carrying"],
+    "TE": ["running", "catching", "blocking"],
+    "OL": ["blocking", "reading"],
+    "DE": ["defending", "tackling", "reading", "chasing"],
+    "DT": ["defending", "tackling", "reading", "chasing"],
+    "OLB": ["defending", "tackling", "reading", "chasing"],
+    "MLB": ["defending", "tackling", "reading", "chasing"],
+    "CB": ["defending", "tackling", "reading", "chasing"],
+    "FS": ["defending", "tackling", "reading", "chasing"],
+    "SS": ["defending", "tackling", "reading", "chasing"],
+    "K": ["kicking"],
+    "P": ["kicking"]
+  } }
