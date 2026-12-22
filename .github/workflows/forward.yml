@@ -1,5 +1,6 @@
 # The league played forward (the owner, 21 December): from the live league as it stands (main's state and seasons),
-# the next seasons under the game's current off-season (the market reading the players' EPA and WPA), to a branch of
+# the next seasons under the game's current off-season (the market reading the players' EPA and WPA; "market": 0 in the request for
+# Stage 33's, a control on the same game), to a branch of
 # their own (forward/<name>), five seasons a job so no job meets GitHub's six hours. The live league (main) is not
 # touched. Each season's results and off-season log go to the branch, and the save too (state/), so the next job
 # carries on from it. Started by a push of forward-request.json: {"name": "epa-wpa", "game_ref": "main"}
@@ -8,7 +9,7 @@ on:
   push:
     branches: [main]
     paths: [forward-request.json]
-concurrency: forward
+concurrency: forward-${{ github.sha }}   # (each request its own run; a control can play beside it)
 jobs:
   first:
     runs-on: ubuntu-latest
@@ -24,6 +25,7 @@ jobs:
         run: |
           echo "name=$(node -p "require('./data/forward-request.json').name")" >> "$GITHUB_OUTPUT"
           echo "ref=$(node -p "require('./data/forward-request.json').game_ref || 'main'")" >> "$GITHUB_OUTPUT"
+          echo "market=$(node -p "require('./data/forward-request.json').market ?? 1")" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
         with:
           repository: jamesmhoag/rollingparadise
@@ -34,7 +36,7 @@ jobs:
           node-version: 22
       - name: Five seasons from the live league
         env:
-          GRID_MARKET: "1"
+          GRID_MARKET: ${{ steps.req.outputs.market }}
         run: |
           cd data && git config user.name "league-runner" && git config user.email "league-runner@users.noreply.github.com"
           git checkout -q -b forward
@@ -60,6 +62,7 @@ jobs:
         run: |
           echo "name=$(node -p "require('./req/forward-request.json').name")" >> "$GITHUB_OUTPUT"
           echo "ref=$(node -p "require('./req/forward-request.json').game_ref || 'main'")" >> "$GITHUB_OUTPUT"
+          echo "market=$(node -p "require('./req/forward-request.json').market ?? 1")" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
         with:
           ref: forward/${{ steps.req.outputs.name }}
@@ -74,7 +77,7 @@ jobs:
           node-version: 22
       - name: Five more
         env:
-          GRID_MARKET: "1"
+          GRID_MARKET: ${{ steps.req.outputs.market }}
         run: |
           cd data && git config user.name "league-runner" && git config user.email "league-runner@users.noreply.github.com"
           git checkout -q -B forward
