@@ -1,0 +1,4 @@
+K (best 0.89 against worst 0.56, 48 games each)
+   field goal %                      0.939 vs    0.765   +0.174 ± 0.052  *
+   field goal tries a game           1.708 vs    1.417   +0.292 ± 0.238
+   margin a game                     1.583 vs   -3.979   +5.563 ± 2.997

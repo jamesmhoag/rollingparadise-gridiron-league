@@ -1,0 +1,4 @@
+K (kicking +15% against −15%, 48 games each)
+   field goal %                      0.867 vs    0.810   +0.057 ± 0.044
+   field goal tries a game           1.563 vs    1.750   -0.188 ± 0.157
+   margin a game                    -0.688 vs    0.563   -1.250 ± 2.349
