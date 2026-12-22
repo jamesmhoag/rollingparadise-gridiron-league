@@ -1,0 +1,7 @@
+OLB (best 0.73 against worst 0.60, 48 games each)
+   run stops a game                  5.958 vs    4.792   +1.167 ± 0.463  *
+   completion % allowed              0.838 vs    0.795   +0.043 ± 0.034
+   yards a target allowed            5.184 vs    5.676   -0.492 ± 0.875
+   pressures a game                  0.396 vs    0.438   -0.042 ± 0.160
+   their yards a carry               4.123 vs    5.059   -0.936 ± 0.365  *
+   margin a game                     3.083 vs    0.771   +2.313 ± 2.883
