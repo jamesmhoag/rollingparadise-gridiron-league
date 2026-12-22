@@ -1,0 +1,7 @@
+OL (reading +15% against −15%, 48 games each)
+   block steps won                   0.370 vs    0.374   -0.005 ± 0.004
+   block steps lost                  0.235 vs    0.231   +0.004 ± 0.008
+   pressures allowed a dropback      0.150 vs    0.147   +0.004 ± 0.016
+   sacks allowed a dropback          0.063 vs    0.063   +0.000 ± 0.009
+   team yards a carry                4.372 vs    4.459   -0.087 ± 0.320
+   margin a game                     0.792 vs    0.688   +0.104 ± 2.615
