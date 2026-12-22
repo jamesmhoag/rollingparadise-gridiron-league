@@ -1,0 +1,5 @@
+P (kicking +15% against −15%, 48 games each)
+   gross a punt                     48.864 vs   48.604   +0.260 ± 0.447
+   net a punt                       42.867 vs   43.193   -0.325 ± 0.499
+   inside the 20 a punt              0.413 vs    0.400   +0.013 ± 0.025
+   margin a game                    -0.625 vs   -3.250   +2.625 ± 2.013
