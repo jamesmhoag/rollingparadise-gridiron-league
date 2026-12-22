@@ -1,0 +1,7 @@
+DT (best 0.65 against worst 0.50, 48 games each)
+   pressures a dropback              0.030 vs    0.027   +0.003 ± 0.007
+   sacks a dropback                  0.014 vs    0.014   -0.001 ± 0.004
+   run stops a game                  1.146 vs    0.813   +0.333 ± 0.203
+   tackles for loss a game           1.188 vs    0.938   +0.250 ± 0.213
+   their yards a carry               4.724 vs    5.161   -0.437 ± 0.358
+   margin a game                    -0.396 vs   -0.042   -0.354 ± 2.958
