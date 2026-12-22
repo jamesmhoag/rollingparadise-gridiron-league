@@ -1,0 +1,8 @@
+QB (passing +15% against −15%, 48 games each)
+   completion %                      0.758 vs    0.763   -0.005 ± 0.017
+   yards an attempt                  8.996 vs    9.042   -0.046 ± 0.523
+   air yards an attempt              4.385 vs    4.682   -0.297 ± 0.373
+   interceptions an attempt          0.015 vs    0.013   +0.001 ± 0.004
+   sacks a dropback                  0.042 vs    0.066   -0.024 ± 0.007  *
+   EPA a play                        0.448 vs    0.374   +0.074 ± 0.080
+   margin a game                     2.583 vs   -1.688   +4.271 ± 3.118
