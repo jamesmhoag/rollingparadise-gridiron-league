@@ -1,4 +1,4 @@
-{ "name": "skills1", "game_ref": "61308e5c69e6aaa28fc8f4c8c4382387d7bf57c1", "games": 48,
+{ "name": "skills2", "game_ref": "61308e5c69e6aaa28fc8f4c8c4382387d7bf57c1", "games": 48,
   "asked": "2026-12-22 the per-skill map (step 4): each position's skills ±15%, its own job stats, the current game (the pass rush's table)",
   "map": {
     "QB": ["passing", "reading", "carrying"],

@@ -54,5 +54,5 @@ jobs:
           done
           node game/tools/grid-skilljob.mjs ${{ matrix.position }} swap ${{ needs.setup.outputs.games }} --json out/${{ matrix.position }}-swap.json | tee out/${{ matrix.position }}-swap.txt
           cd data && git config user.name "league-runner" && git config user.email "league-runner@users.noreply.github.com"
-          git checkout -q --orphan bench-out && git rm -rq . && cp ../out/* . && git add -A && git commit -qm "bench ${{ needs.setup.outputs.name }}: ${{ matrix.position }}"
+          git checkout -q --orphan bench-out && git rm -rqf . && cp ../out/* . && git add -A && git commit -qm "bench ${{ needs.setup.outputs.name }}: ${{ matrix.position }}"
           git push -q -f origin HEAD:refs/heads/bench/${{ needs.setup.outputs.name }}-${{ matrix.position }}
