@@ -1,0 +1,7 @@
+SS (tackling +15% against −15%, 48 games each)
+   targets against a game            2.854 vs    2.688   +0.167 ± 0.384
+   completion % allowed              0.759 vs    0.736   +0.023 ± 0.055
+   yards a target allowed            8.686 vs    8.519   +0.167 ± 1.914
+   passes defensed a game            0.521 vs    0.458   +0.063 ± 0.144
+   their yards an attempt            8.128 vs    9.199   -1.070 ± 0.607
+   margin a game                     4.958 vs    0.375   +4.583 ± 3.022

@@ -1,0 +1,7 @@
+SS (reading +15% against −15%, 48 games each)
+   targets against a game            2.708 vs    2.521   +0.188 ± 0.334
+   completion % allowed              0.754 vs    0.661   +0.093 ± 0.050
+   yards a target allowed           10.385 vs    9.661   +0.723 ± 1.581
+   passes defensed a game            0.479 vs    0.708   -0.229 ± 0.171
+   their yards an attempt            8.564 vs    8.925   -0.361 ± 0.491
+   margin a game                    -0.958 vs    1.354   -2.313 ± 2.752
