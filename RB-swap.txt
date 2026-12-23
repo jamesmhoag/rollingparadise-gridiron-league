@@ -1,0 +1,6 @@
+RB (best 0.81 against worst 0.66, 48 games each)
+   yards a carry                     5.695 vs    4.124   +1.570 ± 0.535  *
+   broken tackles a carry            0.418 vs    0.352   +0.066 ± 0.026  *
+   yards after contact a carry       2.970 vs    2.021   +0.949 ± 0.509
+   EPA a play                        0.213 vs    0.015   +0.198 ± 0.064  *
+   margin a game                     4.604 vs   -2.750   +7.354 ± 2.657  *
