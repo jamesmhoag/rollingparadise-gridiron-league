@@ -1,0 +1,7 @@
+CB (defending +15% against −15%, 48 games each)
+   targets against a game            6.021 vs    6.750   -0.729 ± 0.631
+   completion % allowed              0.640 vs    0.673   -0.033 ± 0.044
+   yards a target allowed            9.581 vs    9.864   -0.283 ± 1.473
+   passes defensed a game            1.792 vs    1.542   +0.250 ± 0.262
+   their yards an attempt            7.314 vs    7.678   -0.365 ± 0.612
+   margin a game                     3.688 vs   -0.625   +4.313 ± 3.120
