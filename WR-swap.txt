@@ -1,0 +1,6 @@
+WR (best 0.80 against worst 0.65, 48 games each)
+   catch rate                        0.676 vs    0.628   +0.048 ± 0.022  *
+   yards a target                   10.775 vs    8.525   +2.250 ± 0.816  *
+   yards after the catch             5.789 vs    4.143   +1.646 ± 0.494  *
+   targets a game                   17.104 vs   15.292   +1.813 ± 1.210
+   margin a game                     4.854 vs   -2.729   +7.583 ± 2.714  *
