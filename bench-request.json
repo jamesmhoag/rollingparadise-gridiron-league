@@ -1,3 +1,3 @@
-{ "name": "skills4", "game_ref": "fc7698d242b22aeac9978a3ab341af2dc8e697cc", "games": 48,
-  "asked": "2026-12-22 after the throw's fix (the cover brings his covering; a miss sized by the cover's margin): the passer and every cover",
-  "map": { "QB": ["passing", "reading"], "CB": ["defending", "reading"], "FS": ["defending", "reading"], "SS": ["defending", "reading"], "MLB": ["defending"], "OLB": ["defending"], "WR": ["running"] } }
+{ "name": "skills5", "game_ref": "f218e2057b0f285c36dc393ca1b753d033b1062a", "games": 48,
+  "asked": "2026-12-22 the throw trial (placement to the better man on an escape; a throw nobody can reach against its own difficulty): the passer and the covers",
+  "map": { "QB": ["passing", "reading"], "CB": ["defending"], "FS": ["defending"], "SS": ["defending"], "WR": ["running", "catching"] } }
