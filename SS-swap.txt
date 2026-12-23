@@ -1,0 +1,7 @@
+SS (best 0.72 against worst 0.62, 48 games each)
+   targets against a game            3.083 vs    3.250   -0.167 ± 0.423
+   completion % allowed              0.696 vs    0.692   +0.004 ± 0.051
+   yards a target allowed            9.709 vs    9.128   +0.581 ± 1.994
+   passes defensed a game            0.667 vs    0.438   +0.229 ± 0.198
+   their yards an attempt            7.752 vs    7.906   -0.155 ± 0.628
+   margin a game                     2.938 vs    0.625   +2.313 ± 3.365
