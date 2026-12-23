@@ -1,0 +1,7 @@
+MLB (best 0.78 against worst 0.60, 48 games each)
+   run stops a game                  3.396 vs    1.750   +1.646 ± 0.374  *
+   completion % allowed              0.650 vs    0.706   -0.056 ± 0.071
+   yards a target allowed            4.144 vs    6.680   -2.536 ± 1.181  *
+   pressures a game                  0.417 vs    0.417   +0.000 ± 0.107
+   their yards a carry               4.723 vs    5.044   -0.322 ± 0.392
+   margin a game                     4.875 vs   -4.313   +9.188 ± 3.312  *
