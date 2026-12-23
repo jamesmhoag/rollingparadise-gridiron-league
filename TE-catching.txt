@@ -1,0 +1,6 @@
+TE (catching +15% against −15%, 48 games each)
+   catch rate                        0.716 vs    0.638   +0.078 ± 0.068
+   yards a target                    8.466 vs    5.845   +2.621 ± 1.569
+   block steps won                   0.319 vs    0.338   -0.019 ± 0.013
+   block steps lost                  0.103 vs    0.102   +0.002 ± 0.007
+   margin a game                     4.458 vs    0.042   +4.417 ± 2.596
