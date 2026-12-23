@@ -1,0 +1,7 @@
+DE (defending +15% against −15%, 48 games each)
+   pressures a dropback              0.084 vs    0.073   +0.011 ± 0.011
+   sacks a dropback                  0.041 vs    0.024   +0.017 ± 0.006  *
+   run stops a game                  2.542 vs    2.875   -0.333 ± 0.301
+   tackles for loss a game           3.083 vs    2.938   +0.146 ± 0.309
+   their yards a carry               4.723 vs    4.911   -0.187 ± 0.347
+   margin a game                    -1.583 vs    2.438   -4.021 ± 3.216
