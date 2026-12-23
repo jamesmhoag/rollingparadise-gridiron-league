@@ -1,3 +1,3 @@
-{ "name": "skills6", "game_ref": "150d589a055e86ade0209d207c5b116b9d69d3a1", "games": 48,
-  "asked": "2026-12-22 the cover engages in press and man (mirror): the covers, the receivers, the passer",
-  "map": { "CB": ["defending"], "FS": ["defending"], "SS": ["defending"], "OLB": ["defending"], "MLB": ["defending"], "WR": ["running"], "QB": ["passing"] } }
+{ "name": "skills7", "game_ref": "5593a86f198324dcaae6a0156ab9f1da12d79c32", "games": 48,
+  "asked": "2026-12-22 the MX-9 contest dial 2.2 -> 4 (an opposite pairing goes the stronger man's way more often), with the GL-7 salt fix: every position's main skill",
+  "map": { "QB": ["passing", "reading"], "RB": ["carrying"], "WR": ["running", "catching"], "TE": ["catching", "blocking"], "OL": ["blocking"], "DE": ["defending"], "DT": ["defending"], "OLB": ["defending"], "MLB": ["defending"], "CB": ["defending"], "FS": ["defending"], "SS": ["defending"] } }
