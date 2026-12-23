@@ -1,3 +1,3 @@
-{ "name": "skills7", "game_ref": "5593a86f198324dcaae6a0156ab9f1da12d79c32", "games": 48,
-  "asked": "2026-12-22 the MX-9 contest dial 2.2 -> 4 (an opposite pairing goes the stronger man's way more often), with the GL-7 salt fix: every position's main skill",
-  "map": { "QB": ["passing", "reading"], "RB": ["carrying"], "WR": ["running", "catching"], "TE": ["catching", "blocking"], "OL": ["blocking"], "DE": ["defending"], "DT": ["defending"], "OLB": ["defending"], "MLB": ["defending"], "CB": ["defending"], "FS": ["defending"], "SS": ["defending"] } }
+{ "name": "cb192", "game_ref": "42a4755491ec74931d0e072d0671c915d9765466", "games": 192,
+  "asked": "2026-12-22 the corners at four times the games: is their skill's effect real but small (snap-level: yards a target allowed about -15% man, -12% zone for defending x1.15 vs x0.85)?",
+  "map": { "CB": ["defending"] } }
