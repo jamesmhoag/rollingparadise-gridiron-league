@@ -1,0 +1,6 @@
+WR (running +15% against −15%, 48 games each)
+   catch rate                        0.638 vs    0.587   +0.051 ± 0.031
+   yards a target                   10.153 vs    8.165   +1.988 ± 0.952  *
+   yards after the catch             5.775 vs    4.909   +0.866 ± 0.732
+   targets a game                   17.563 vs   14.479   +3.083 ± 1.108  *
+   margin a game                     4.021 vs    1.896   +2.125 ± 3.358
