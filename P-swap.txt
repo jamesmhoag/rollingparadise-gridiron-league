@@ -1,0 +1,5 @@
+P (best 0.86 against worst 0.53, 48 games each)
+   gross a punt                     51.529 vs   45.906   +5.623 ± 0.524  *
+   net a punt                       46.203 vs   40.446   +5.757 ± 0.696  *
+   inside the 20 a punt              0.533 vs    0.349   +0.184 ± 0.043  *
+   margin a game                     5.583 vs   -3.250   +8.833 ± 3.124  *
