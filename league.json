@@ -1,6 +1,6 @@
 {
  "sport": "gridiron",
- "next": 23,
+ "next": 24,
  "seasons": [
   {
    "n": 0,
@@ -141,6 +141,12 @@
   },
   {
    "n": 22,
+   "weeks": 14,
+   "days": 70,
+   "games": 168
+  },
+  {
+   "n": 23,
    "weeks": 14,
    "days": 70,
    "games": 168
