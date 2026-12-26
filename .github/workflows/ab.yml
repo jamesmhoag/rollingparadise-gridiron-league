@@ -1,0 +1,84 @@
+# OS-12 the off-season A/B (docs/GRIDIRON-OFFSEASON-PROPOSAL.md in jamesmhoag/rollingparadise): the same league played
+# twice from a fresh season 0, once with Stage 33's off-season (market 0) and once with the market's (market 1). Each
+# side's seasons (results and off-season logs, no broadcasts) go to a branch of their own, ab/market-0 and ab/market-1,
+# and the read-out (tools/league/compare.mjs) to ab/report. The live league (main) is not touched.
+name: Off-season A/B (Grid Iron)
+on:
+  push:
+    branches: [main]
+    paths: [ab-request.json]   # (a push of the request starts it too: {"seasons": 10, "game_ref": "main"})
+  workflow_dispatch:
+    inputs:
+      seasons:
+        description: Seasons each side plays
+        default: "10"
+      game_ref:
+        description: The game's branch or commit to play with
+        default: main
+concurrency: ab
+env:
+  SEASONS: ${{ inputs.seasons || '10' }}
+  GAME_REF: ${{ inputs.game_ref || 'main' }}
+jobs:
+  play:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        market: [0, 1]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: jamesmhoag/rollingparadise
+          ref: ${{ env.GAME_REF }}
+          path: game
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Play, a season at a time (each pushed as it is done)
+        env:
+          GRID_MARKET: ${{ matrix.market }}
+          GH_REPO: ${{ github.repository }}
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir side && cd side && git init -q -b ab && git config user.name "league-runner" && git config user.email "league-runner@users.noreply.github.com"
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GH_REPO}.git"
+          for i in $(seq 1 $SEASONS); do
+            node ../game/tools/league/gridiron.mjs . 1
+            rm -rf seasons/*/games
+            printf 'state/\n' > .gitignore
+            git add -A && git commit -q -m "market ${{ matrix.market }}: through season $((i-1)) (game $(git -C ../game rev-parse --short HEAD))"
+            git push -q -f origin ab:ab/market-${{ matrix.market }}
+          done
+  report:
+    needs: play
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: jamesmhoag/rollingparadise
+          ref: ${{ env.GAME_REF }}
+          path: game
+      - uses: actions/checkout@v4
+        with:
+          ref: ab/market-0
+          path: a
+      - uses: actions/checkout@v4
+        with:
+          ref: ab/market-1
+          path: b
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: The read-out
+        run: |
+          mkdir r && node game/tools/league/compare.mjs a b "Stage 33,market" > r/README.md
+          cd r && git init -q -b ab && git config user.name "league-runner" && git config user.email "league-runner@users.noreply.github.com"
+          git add -A && git commit -q -m "off-season A/B read-out"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" ab:ab/report

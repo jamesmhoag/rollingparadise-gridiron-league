@@ -1,0 +1,97 @@
+# A fresh league (the owner, 25 December: "remove all data (its all invalid) and start fresh with 20 seasons"): the
+# live league on main wiped (league.json, seasons/, state/) and played again from season 0 with the game at the
+# request's commit, five seasons a job so no job meets GitHub's six hours. After each season the window moves on
+# (tools/league/window.mjs: live is the season before the last played), so only the last two seasons keep their
+# games and main is a valid league for the game at every push. The last job squashes main to one commit, as the
+# League workflow keeps it. Started by a push of fresh-request.json: {"seasons": 20, "game_ref": "<full commit>"}
+name: Fresh league (Grid Iron)
+on:
+  push:
+    branches: [main]
+    paths: [fresh-request.json]
+concurrency: league
+env:
+  PLAY: |
+    set -e
+    cd data && git config user.name "league-runner" && git config user.email "league-runner@users.noreply.github.com"
+    WANT=$(node -p "require('../req.json').seasons")
+    for i in 1 2 3 4 5; do
+      NEXT=$(node -p "try { require('./league.json').next } catch { 0 }")
+      [ "$NEXT" -ge "$WANT" ] && break
+      node ../game/tools/league/gridiron.mjs . 1
+      LIVE=$(( NEXT > 0 ? NEXT - 1 : 0 ))
+      node ../game/tools/league/window.mjs . $LIVE
+      git add -A && git commit -q -m "fresh: through season $NEXT, live $LIVE (game $(git -C ../game rev-parse --short HEAD))"
+      git push -q origin HEAD:main
+    done
+jobs:
+  first:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    permissions:
+      contents: write
+    outputs:
+      ref: ${{ steps.req.outputs.ref }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: data
+      - id: req
+        run: |
+          cp data/fresh-request.json req.json
+          echo "ref=$(node -p "require('./req.json').game_ref")" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: jamesmhoag/rollingparadise
+          ref: ${{ steps.req.outputs.ref }}
+          path: game
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Wipe the league
+        run: |
+          cd data && git config user.name "league-runner" && git config user.email "league-runner@users.noreply.github.com"
+          rm -rf seasons state league.json
+          git add -A && git commit -q -m "fresh: the league wiped (all its data invalid, the owner 25 December)" && git push -q origin HEAD:main
+      - name: Seasons 0-4
+        run: bash -c "$PLAY"
+  more:
+    needs: first
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    permissions:
+      contents: write
+    strategy:
+      max-parallel: 1
+      matrix:
+        part: [2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: data
+      - run: cp data/fresh-request.json req.json
+      - uses: actions/checkout@v4
+        with:
+          repository: jamesmhoag/rollingparadise
+          ref: ${{ needs.first.outputs.ref }}
+          path: game
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Five more
+        run: bash -c "$PLAY"
+  squash:
+    needs: more
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: One commit, the league as it stands
+        run: |
+          git config user.name "league-runner" && git config user.email "league-runner@users.noreply.github.com"
+          MSG="Grid Iron league, fresh: $(node -e "const l=require('./league.json');console.log('seasons played',l.seasons.map(s=>s.n).join(','),'| live',l.live??'-')")"
+          git checkout --orphan next && git add -A && git commit -q -m "$MSG" && git push -f origin next:main

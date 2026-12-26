@@ -1,0 +1,147 @@
+{
+ "sport": "gridiron",
+ "next": 20,
+ "seasons": [
+  {
+   "n": 0,
+   "weeks": 14,
+   "days": 70,
+   "games": 168,
+   "broadcasts": false
+  },
+  {
+   "n": 1,
+   "weeks": 14,
+   "days": 70,
+   "games": 168,
+   "broadcasts": false
+  },
+  {
+   "n": 2,
+   "weeks": 14,
+   "days": 70,
+   "games": 168,
+   "broadcasts": false
+  },
+  {
+   "n": 3,
+   "weeks": 14,
+   "days": 70,
+   "games": 168,
+   "broadcasts": false
+  },
+  {
+   "n": 4,
+   "weeks": 14,
+   "days": 70,
+   "games": 168,
+   "broadcasts": false
+  },
+  {
+   "n": 5,
+   "weeks": 14,
+   "days": 70,
+   "games": 168,
+   "broadcasts": false
+  },
+  {
+   "n": 6,
+   "weeks": 14,
+   "days": 70,
+   "games": 168,
+   "broadcasts": false
+  },
+  {
+   "n": 7,
+   "weeks": 14,
+   "days": 70,
+   "games": 168,
+   "broadcasts": false
+  },
+  {
+   "n": 8,
+   "weeks": 14,
+   "days": 70,
+   "games": 168,
+   "broadcasts": false
+  },
+  {
+   "n": 9,
+   "weeks": 14,
+   "days": 70,
+   "games": 168,
+   "broadcasts": false
+  },
+  {
+   "n": 10,
+   "weeks": 14,
+   "days": 70,
+   "games": 168,
+   "broadcasts": false
+  },
+  {
+   "n": 11,
+   "weeks": 14,
+   "days": 70,
+   "games": 168,
+   "broadcasts": false
+  },
+  {
+   "n": 12,
+   "weeks": 14,
+   "days": 70,
+   "games": 168,
+   "broadcasts": false
+  },
+  {
+   "n": 13,
+   "weeks": 14,
+   "days": 70,
+   "games": 168,
+   "broadcasts": false
+  },
+  {
+   "n": 14,
+   "weeks": 14,
+   "days": 70,
+   "games": 168,
+   "broadcasts": false
+  },
+  {
+   "n": 15,
+   "weeks": 14,
+   "days": 70,
+   "games": 168,
+   "broadcasts": false
+  },
+  {
+   "n": 16,
+   "weeks": 14,
+   "days": 70,
+   "games": 168,
+   "broadcasts": false
+  },
+  {
+   "n": 17,
+   "weeks": 14,
+   "days": 70,
+   "games": 168,
+   "broadcasts": false
+  },
+  {
+   "n": 18,
+   "weeks": 14,
+   "days": 70,
+   "games": 168,
+   "broadcasts": true
+  },
+  {
+   "n": 19,
+   "weeks": 14,
+   "days": 70,
+   "games": 168,
+   "broadcasts": true
+  }
+ ],
+ "live": 18
+}

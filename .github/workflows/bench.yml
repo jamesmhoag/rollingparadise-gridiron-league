@@ -1,0 +1,58 @@
+# The skill-to-job bench (docs/GRIDIRON-LEVERAGE-PROPOSAL.md, P0), run on the game's own code: each position, each
+# of its skills raised and lowered 15% (tools/grid-skilljob.mjs), the positions side by side. Each job pushes its
+# results to its own branch, bench/<name>-<position>. The live league is not touched. Started by a push of
+# bench-request.json: {"name": "skills1", "game_ref": "<full commit>", "games": 48, "map": {"QB": ["passing", ...], ...}}
+name: Skill-to-job bench (Grid Iron)
+on:
+  push:
+    branches: [main]
+    paths: [bench-request.json]
+concurrency: bench-${{ github.sha }}
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    outputs:
+      positions: ${{ steps.req.outputs.positions }}
+      ref: ${{ steps.req.outputs.ref }}
+      name: ${{ steps.req.outputs.name }}
+      games: ${{ steps.req.outputs.games }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: req
+        run: |
+          echo "positions=$(node -p "JSON.stringify(Object.keys(require('./bench-request.json').map))")" >> "$GITHUB_OUTPUT"
+          echo "ref=$(node -p "require('./bench-request.json').game_ref")" >> "$GITHUB_OUTPUT"
+          echo "name=$(node -p "require('./bench-request.json').name")" >> "$GITHUB_OUTPUT"
+          echo "games=$(node -p "require('./bench-request.json').games || 48")" >> "$GITHUB_OUTPUT"
+  bench:
+    needs: setup
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        position: ${{ fromJSON(needs.setup.outputs.positions) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: data
+      - uses: actions/checkout@v4
+        with:
+          repository: jamesmhoag/rollingparadise
+          ref: ${{ needs.setup.outputs.ref }}
+          path: game
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Each skill of ${{ matrix.position }}
+        run: |
+          mkdir -p out
+          for sk in $(node -p "require('./data/bench-request.json').map['${{ matrix.position }}'].join(' ')"); do
+            node game/tools/grid-skilljob.mjs ${{ matrix.position }} $sk ${{ needs.setup.outputs.games }} --json out/${{ matrix.position }}-$sk.json | tee out/${{ matrix.position }}-$sk.txt
+          done
+          node game/tools/grid-skilljob.mjs ${{ matrix.position }} swap ${{ needs.setup.outputs.games }} --json out/${{ matrix.position }}-swap.json | tee out/${{ matrix.position }}-swap.txt
+          cd data && git config user.name "league-runner" && git config user.email "league-runner@users.noreply.github.com"
+          git checkout -q --orphan bench-out && git rm -rqf . && cp ../out/* . && git add -A && git commit -qm "bench ${{ needs.setup.outputs.name }}: ${{ matrix.position }}"
+          git push -q -f origin HEAD:refs/heads/bench/${{ needs.setup.outputs.name }}-${{ matrix.position }}
