@@ -3,7 +3,8 @@
 # Stage 33's, a control on the same game), to a branch of
 # their own (forward/<name>), five seasons a job so no job meets GitHub's six hours. The live league (main) is not
 # touched. Each season's results and off-season log go to the branch, and the save too (state/), so the next job
-# carries on from it. Started by a push of forward-request.json: {"name": "epa-wpa", "game_ref": "main"}
+# carries on from it. Started by a push of forward-request.json: {"name": "epa-wpa", "game_ref": "main"}; "seasons"
+# (default 10) plays fewer: up to five in the first job, the rest in the second.
 name: League played forward (Grid Iron)
 on:
   push:
@@ -16,6 +17,8 @@ jobs:
     timeout-minutes: 355
     permissions:
       contents: write
+    outputs:
+      more: ${{ steps.req.outputs.more }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,6 +29,8 @@ jobs:
           echo "name=$(node -p "require('./data/forward-request.json').name")" >> "$GITHUB_OUTPUT"
           echo "ref=$(node -p "require('./data/forward-request.json').game_ref || 'main'")" >> "$GITHUB_OUTPUT"
           echo "market=$(node -p "require('./data/forward-request.json').market ?? 1")" >> "$GITHUB_OUTPUT"
+          echo "n1=$(node -p "Math.min(5, require('./data/forward-request.json').seasons ?? 10)")" >> "$GITHUB_OUTPUT"
+          echo "more=$(node -p "(require('./data/forward-request.json').seasons ?? 10) > 5")" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
         with:
           repository: jamesmhoag/rollingparadise
@@ -41,7 +46,7 @@ jobs:
           cd data && git config user.name "league-runner" && git config user.email "league-runner@users.noreply.github.com"
           git checkout -q -b forward
           rm -rf seasons/*/games && git add -A && git commit -q -m "forward: from the live league (seasons $(node -p "require('./league.json').next") on)"
-          for i in 1 2 3 4 5; do
+          for i in $(seq 1 ${{ steps.req.outputs.n1 }}); do
             node ../game/tools/league/gridiron.mjs . 1
             rm -rf seasons/*/games
             git add -A && git commit -q -m "forward: through season $(( $(node -p "require('./league.json').next") - 1 )) (game $(git -C ../game rev-parse --short HEAD))"
@@ -49,6 +54,7 @@ jobs:
           done
   second:
     needs: first
+    if: needs.first.outputs.more == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 355
     permissions:
@@ -63,6 +69,7 @@ jobs:
           echo "name=$(node -p "require('./req/forward-request.json').name")" >> "$GITHUB_OUTPUT"
           echo "ref=$(node -p "require('./req/forward-request.json').game_ref || 'main'")" >> "$GITHUB_OUTPUT"
           echo "market=$(node -p "require('./req/forward-request.json').market ?? 1")" >> "$GITHUB_OUTPUT"
+          echo "n2=$(node -p "Math.min(5, (require('./req/forward-request.json').seasons ?? 10) - 5)")" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
         with:
           ref: forward/${{ steps.req.outputs.name }}
@@ -80,7 +87,7 @@ jobs:
           GRID_MARKET: ${{ steps.req.outputs.market }}
         run: |
           cd data && git config user.name "league-runner" && git config user.email "league-runner@users.noreply.github.com"
-          for i in 1 2 3 4 5; do
+          for i in $(seq 1 ${{ steps.req.outputs.n2 }}); do
             node ../game/tools/league/gridiron.mjs . 1
             rm -rf seasons/*/games
             git add -A && git commit -q -m "forward: through season $(( $(node -p "require('./league.json').next") - 1 )) (game $(git -C ../game rev-parse --short HEAD))"
